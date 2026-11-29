@@ -94,3 +94,15 @@
     if (count && document.querySelector('[data-live-sightings]:not([data-limit])')) count.textContent = String(items.length).padStart(2, '0');
   }).catch(function () {});
 })();
+
+// PCのHERO：基準サイズ（1280×752）に対する倍率を計算して、構成を固定する
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, (window.innerHeight - 48) / 752);
+    hero.style.setProperty('--hero-s', String(Math.max(0.6, Math.min(s, 1.8))));
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();

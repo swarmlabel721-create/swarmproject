@@ -264,7 +264,7 @@ def build_home():
   </div>
   <div class="hero-copy">
     <p class="signal">▸ TRANSMISSION DETECTED</p>
-    <h1 class="hero-title">{e(SITE['hero_title'])}</h1>
+    <h1 class="hero-title">{e(SITE['hero_title']).replace("TED ", 'TED<br class="pc-br"> ', 1)}</h1>
     <p class="hero-en">{e(SITE['hero_en'])}<br><span>{e(SITE['hero_en_sub'])}</span></p>
     <p class="hero-ja">{ja}</p>
     <div class="cta-row">
