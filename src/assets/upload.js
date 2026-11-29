@@ -93,3 +93,72 @@
     }).catch(function (e) { say(e.message); }).then(function () { btn.disabled = false; });
   });
 })();
+
+// みんなの投稿（SIGHTINGS）の承認
+(function () {
+  var btn = document.getElementById('sighting-load');
+  var list = document.querySelector('.sighting-admin');
+  var pw = document.querySelector('#upload-form input[name=password]');
+  if (!btn || !list || !pw) return;
+  var LABEL = { pending: '承認待ち', approved: '公開中', hidden: '非公開' };
+
+  function post(fields) {
+    var fd = new FormData();
+    fd.append('password', pw.value);
+    Object.keys(fields).forEach(function (k) { fd.append(k, fields[k]); });
+    return fetch('/api/sighting-admin', { method: 'POST', body: fd }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw new Error(d.error || ('エラー ' + r.status));
+        return d;
+      });
+    });
+  }
+  function button(text, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-ghost btn-sm'; b.textContent = text;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function note(msg) { list.innerHTML = ''; var li = document.createElement('li'); li.className = 'dim mono small'; li.textContent = msg; list.appendChild(li); }
+
+  function load() {
+    if (!pw.value) { note('先に上のPASSWORDを入れてください'); return; }
+    note('読み込み中…');
+    post({ action: 'list' }).then(function (d) {
+      list.innerHTML = '';
+      var items = d.sightings || [];
+      if (!items.length) { note('まだ投稿はありません'); return; }
+      items.forEach(function (x) {
+        var li = document.createElement('li');
+        li.className = 'sighting-row is-' + x.status;
+        var img = document.createElement('img');
+        img.alt = '';
+        fetch('/api/sighting-image/' + encodeURIComponent(x.id), { headers: { 'x-upload-password': pw.value } })
+          .then(function (r) { return r.ok ? r.blob() : null; })
+          .then(function (b) { if (b) img.src = URL.createObjectURL(b); });
+        var info = document.createElement('div');
+        info.className = 'mono small';
+        var lines = [
+          '[' + (LABEL[x.status] || x.status) + '] ' + x.kind + ' / ' + x.date,
+          'NAME: ' + (x.name || '（匿名）') + (x.place ? ' / ' + x.place : ''),
+          x.comment || ''
+        ];
+        lines.forEach(function (t) { if (!t) return; var p = document.createElement('p'); p.textContent = t; info.appendChild(p); });
+        var actions = document.createElement('div');
+        actions.className = 'sighting-actions';
+        function act(action, confirmMsg) {
+          return function () {
+            if (confirmMsg && !confirm(confirmMsg)) return;
+            post({ action: action, id: x.id }).then(load).catch(function (e) { alert(e.message); });
+          };
+        }
+        if (x.status !== 'approved') actions.appendChild(button('承認して公開', act('approve')));
+        if (x.status !== 'hidden') actions.appendChild(button('非公開にする', act('hide')));
+        actions.appendChild(button('削除', act('delete', 'この投稿を削除しますか？（元に戻せません）')));
+        info.appendChild(actions);
+        li.appendChild(img); li.appendChild(info); list.appendChild(li);
+      });
+    }).catch(function (e) { note(e.message); });
+  }
+  btn.addEventListener('click', load);
+})();

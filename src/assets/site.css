@@ -345,3 +345,56 @@ img { max-width: 100%; display: block; }
 .upload-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding: 6px 0; }
 .btn-sm { padding: 4px 12px; font-size: 0.65rem; }
 @media (max-width: 900px) { .upload { grid-template-columns: 1fr; gap: 32px; } }
+
+/* ── SIGHTINGS ── */
+.sighting-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
+.sighting-grid > .empty { grid-column: 1 / -1; }
+.sighting-card { margin: 0; background: var(--black); border: 1px solid var(--border); display: flex; flex-direction: column; }
+.sighting-img { position: relative; aspect-ratio: 1 / 1; background: #000; overflow: hidden; }
+.sighting-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.88) saturate(0.9); }
+.sighting-card figcaption { padding: 12px 14px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.sighting-comment { font-size: 0.84rem; line-height: 1.7; }
+.consent { margin-right: 0; align-items: flex-start; }
+.sighting-admin { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 12px; }
+.sighting-row { display: grid; grid-template-columns: 96px 1fr; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.sighting-row img { width: 96px; height: 96px; object-fit: cover; background: #000; border: 1px solid var(--border); }
+.sighting-row.is-pending { border-left: 2px solid var(--pink); padding-left: 10px; }
+.sighting-row.is-approved { border-left: 2px solid var(--neon); padding-left: 10px; }
+.sighting-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.last-seen { margin-top: 18px; padding: 10px 14px; border: 1px solid rgba(57,255,20,0.35); font-size: 0.78rem; letter-spacing: 0.06em; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.last-seen strong { color: var(--neon); font-weight: 400; }
+.upload-list + .section-head { margin-top: 40px; }
+
+/* ── HERO 3D ── */
+.hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.hero-3d:active { cursor: grabbing; }
+.hero-photo.has-3d > img { visibility: hidden; }
+.hero-3d-hint { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 0.6rem; letter-spacing: 0.2em; color: var(--dim); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.hero-photo.has-3d .hero-3d-hint { opacity: 1; }
+.hero-photo.is-touched .hero-3d-hint { opacity: 0; }
+
+/* 背景の鎖・トゲ・稲妻を怪しくゆらゆら */
+@media (prefers-reduced-motion: no-preference) {
+  .side-orn-l { transform-origin: 50% 0; animation: sway-l 7s ease-in-out infinite, flicker 5.3s steps(1) infinite; }
+  .side-orn-r { transform-origin: 50% 0; animation: sway-r 8.5s ease-in-out infinite, flicker 6.7s steps(1) infinite 1.2s; }
+  .lightning-svg g:nth-of-type(1) { animation: bolt 4.2s steps(1) infinite; }
+  .lightning-svg g:nth-of-type(2) { animation: bolt 5.6s steps(1) infinite 1.7s; }
+  .lightning-svg g:nth-of-type(3) { animation: drift 9s ease-in-out infinite; }
+  .tape-left, .tape-right { animation: tape 3s linear infinite; }
+}
+@keyframes sway-l { 0%, 100% { transform: rotate(-1.6deg) skewX(0deg); } 30% { transform: rotate(1.2deg) skewX(-1.5deg) translateY(4px); } 65% { transform: rotate(-0.4deg) skewX(1deg) translateY(-3px); } }
+@keyframes sway-r { 0%, 100% { transform: rotate(1.4deg) skewX(0deg); } 40% { transform: rotate(-1.3deg) skewX(1.5deg) translateY(-4px); } 75% { transform: rotate(0.5deg) skewX(-1deg) translateY(3px); } }
+@keyframes flicker { 0%, 100% { opacity: 0.8; } 46% { opacity: 0.45; } 48% { opacity: 0.9; } 50% { opacity: 0.35; } 52% { opacity: 0.8; } }
+@keyframes bolt { 0%, 100% { opacity: 0.25; } 60% { opacity: 0.25; } 62% { opacity: 0.85; } 64% { opacity: 0.15; } 66% { opacity: 0.6; } 70% { opacity: 0.25; } }
+@keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes tape { from { background-position: 0 0; } to { background-position: 0 24px; } }
+
+/* PC：HEROの構成（タイトル2行・左右の比率）をウィンドウの大きさに関係なく固定。
+   1280×752 を基準に、左側の文字ブロックを画面に合わせて拡大縮小する（--hero-s は site.js が設定） */
+.pc-br { display: none; }
+@media (min-width: 901px) {
+  .pc-br { display: inline; }
+  .hero-copy { zoom: var(--hero-s, 1); padding: 0 40px 0 64px; }
+  .hero-title { font-size: 7.3rem; }
+  .hero-photo { padding: 40px 24px 24px; }
+}
