@@ -61,8 +61,8 @@ NAV = [
     ("EARTH LOG", "/earth-log/"),
     ("ARCHIVE", "/archive/"),
     ("ENCOUNTERS", "/encounters/"),
+    ("SIGHTINGS", "/sightings/"),
     ("SIGNALS", "/signals/"),
-
 ]
 
 
@@ -287,7 +287,15 @@ def build_home():
 </section>
 
 <section class="section">
-  {section_head("LATEST SIGNALS", "// 04 EXHIBITION / SIGNALS", ("SIGNALS", "/signals/"))}
+  {section_head("SIGHTINGS", "// 04 FROM EARTHLINGS", ("ALL SIGHTINGS", "/sightings/"))}
+  <p class="lead">{e(SITE['sightings_intro'])}</p>
+  <p class="last-seen mono" data-last-seen hidden></p>
+  <div class="sighting-grid" data-live-sightings data-limit="4"></div>
+  <p class="cta-row"><a class="btn btn-primary" href="/sightings/post/">POST A SIGHTING ▸</a></p>
+</section>
+
+<section class="section">
+  {section_head("LATEST SIGNALS", "// 05 EXHIBITION / SIGNALS", ("SIGNALS", "/signals/"))}
   <div class="signals-grid">{''.join(signal_card(x) for x in activity) or empty('準備中')}</div>
 </section>
 
@@ -436,6 +444,42 @@ def build_signals():
     page("/signals/", "SIGNALS", body, "SIGNALS")
 
 
+def build_sightings():
+    notes = "".join(f"<li>{e(n)}</li>" for n in SITE["sightings_notes"])
+    body = f"""{header("REPORTS FROM EARTHLINGS / SIGHTINGS", "SIGHTINGS", SITE['sightings_intro'], "// SIGHTING", ("TOTAL REPORTS", 0, "RECEIVING"))}
+<section class="section">
+  <p class="last-seen mono" data-last-seen hidden></p>
+  <p class="cta-row"><a class="btn btn-primary" href="/sightings/post/">POST A SIGHTING ▸</a></p>
+  <div class="sighting-grid" data-live-sightings>{empty('まだ投稿はありません。最初の目撃者になってください。')}</div>
+</section>"""
+    page("/sightings/", "SIGHTINGS", body, "SIGHTINGS", SITE['sightings_intro'])
+
+    body = f"""{header("FIELD REPORT / POST", "POST A SIGHTING", "TOM TED TODを見つけた人、持っている人の写真を募集しています。", "// REPORT")}
+<section class="section connect">
+  <form id="sighting-form" class="form" autocomplete="off">
+    <p class="hp"><label>空欄のまま <input name="website" tabindex="-1"></label></p>
+    <fieldset class="field"><legend class="field-label">どちらですか <em>必須</em></legend>
+      <label class="radio"><input type="radio" name="kind" value="sighted" required> 見つけた（展示・お店・街など）</label>
+      <label class="radio"><input type="radio" name="kind" value="owner"> 持っている</label>
+    </fieldset>
+    <label class="field"><span class="field-label">写真 <em>必須</em></span><input type="file" name="photo" accept="image/*" required></label>
+    <div class="upload-preview" hidden><img alt="選んだ写真のプレビュー"></div>
+    <label class="field"><span class="field-label">ニックネーム（任意・空欄なら匿名）</span><input name="name" maxlength="30"></label>
+    <label class="field"><span class="field-label">場所（任意・「渋谷」「自宅」くらいの大まかさで）</span><input name="place" maxlength="40"></label>
+    <label class="field"><span class="field-label">ひとこと（任意）</span><textarea name="comment" rows="4" maxlength="300"></textarea></label>
+    <label class="radio consent"><input type="checkbox" name="consent" value="yes" required> 自分で撮った写真で、下の注意事項に同意します</label>
+    <button class="btn btn-primary" type="submit">SEND REPORT ▸</button>
+    <p class="mono small upload-status" role="status" aria-live="polite"></p>
+  </form>
+  <aside class="notes">
+    <h2 class="eyebrow">BEFORE YOU POST<span class="code">// NOTES</span></h2>
+    <ul>{notes}</ul>
+  </aside>
+</section>
+<script src="/assets/sighting.js" defer></script>"""
+    page("/sightings/post/", "POST A SIGHTING", body, "SIGHTINGS", "TOM TED TODを見つけた人、持っている人の写真を募集しています。")
+
+
 def build_connect():
     notes = "".join(f"<li>{e(n)}</li>" for n in SITE["connect_notes"])
     body = f"""{header("FOR ARTISTS / CONTACT CHANNEL", "FOR ARTISTS", SITE['collab_intro'], "// PARTICIPATION")}
@@ -497,6 +541,9 @@ def build_upload():
   <div class="upload-manage">
     {section_head("POSTED", "// 投稿済み（削除はここから）")}
     <ul class="upload-list mono small"></ul>
+    {section_head("SIGHTINGS", "// みんなの投稿（承認するとサイトに出ます）")}
+    <p class="mono small"><button type="button" class="btn btn-ghost btn-sm" id="sighting-load">投稿を読み込む</button></p>
+    <ul class="sighting-admin"></ul>
   </div>
 </section>
 <script src="/assets/upload.js" defer></script>"""
@@ -517,6 +564,7 @@ def main():
     build_archive()
     build_encounters()
     build_signals()
+    build_sightings()
     build_connect()
     build_upload()
     build_404()

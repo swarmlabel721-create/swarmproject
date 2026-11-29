@@ -55,3 +55,42 @@
     }
   }).catch(function () {});
 })();
+
+// SIGHTINGS：承認済みのみんなの投稿を並べる
+(function () {
+  var lists = document.querySelectorAll('[data-live-sightings]');
+  if (!lists.length || !window.fetch) return;
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function card(x) {
+    var label = x.kind === 'OWNER' ? '持っている' : '見つけた';
+    return '<figure class="sighting-card">' +
+      '<div class="sighting-img"><img src="' + esc(x.image) + '" alt="' + esc((x.name || 'ANONYMOUS') + 'さんが' + label + 'TOM TED TOD') + '" loading="lazy"><span class="tag tag-kind">' + esc(x.kind) + '</span></div>' +
+      '<figcaption><p class="meta"><span class="date">' + esc(x.date) + '</span>' + (x.place ? '<span class="tag">LOCATION: ' + esc(x.place) + '</span>' : '') + '</p>' +
+      '<p class="mono small dim">SIGHTING #' + String(x.no || 0).padStart(3, '0') + '</p>' +
+      '<p class="mono small">REPORTED BY: ' + esc(x.name || 'ANONYMOUS') + '</p>' +
+      (x.comment ? '<p class="sighting-comment">' + esc(x.comment).replace(/\n/g, '<br>') + '</p>' : '') +
+      '</figcaption></figure>';
+  }
+  fetch('/api/sightings').then(function (r) { return r.ok ? r.json() : { sightings: [] }; }).then(function (d) {
+    var items = (d && d.sightings) || [];
+    lists.forEach(function (list) {
+      var limit = parseInt(list.getAttribute('data-limit') || '0', 10);
+      var shown = limit ? items.slice(0, limit) : items;
+      if (shown.length) list.innerHTML = shown.map(card).join('');
+    });
+    // 最後に目撃された場所（キャラが今どこを旅しているか）
+    var last = items.filter(function (x) { return x.place; })[0];
+    document.querySelectorAll('[data-last-seen]').forEach(function (el) {
+      if (!last) return;
+      el.innerHTML = '<span class="status-dot"></span>LAST SEEN: <strong>' + esc(last.place) + '</strong> / ' + esc(last.date) +
+        ' <span class="dim">— SIGHTING #' + String(last.no).padStart(3, '0') + '</span>';
+      el.hidden = false;
+    });
+    var count = document.querySelector('.rec-count .rec-num');
+    if (count && document.querySelector('[data-live-sightings]:not([data-limit])')) count.textContent = String(items.length).padStart(2, '0');
+  }).catch(function () {});
+})();
