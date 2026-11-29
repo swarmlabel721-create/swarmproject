@@ -18,6 +18,7 @@
 | `build.py` | `content/` から `dist/` に静的HTMLを生成（Netlify がデプロイ時に自動実行） |
 | `admin/` | 管理画面（Decap CMS）の設定 |
 | `/sightings/` | みんなの投稿（SIGHTINGS）。誰でも写真を送れて、`/upload/` で承認したものだけ公開される |
+| `models/` | トップで回る3Dモデル（STLから軽量化したGLB）。表示処理は `src/3d/hero3d.js`（編集後の作り直し方はファイル冒頭） |
 | `legacy/` | 改修前の CREATURE WORKS 版（バックアップ。公開されません） |
 
 ## 更新のしかた

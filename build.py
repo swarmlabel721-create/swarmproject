@@ -66,6 +66,10 @@ NAV = [
 ]
 
 
+HERO3D = """
+<script type="module" src="/assets/hero3d.js"></script>"""
+
+
 def page(path, title, body, active="", desc="", noindex=False):
     nav = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if label == active else ""}>{label}</a></li>'
@@ -105,7 +109,7 @@ def page(path, title, body, active="", desc="", noindex=False):
     {e(SITE['name'])} / SYSTEM v4.0<br>EARTH OBSERVATION LOG
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js" defer></script>{HERO3D if path == "/" else ""}
 </body>
 </html>
 """
@@ -238,8 +242,9 @@ def build_home():
     )[:3]
     body = f"""
 <section class="hero" aria-label="TOM TED TOD">
-  <div class="hero-photo">
+  <div class="hero-photo" data-model="/models/tomtedtod.glb">
     <img src="{e(SITE['hero_image'])}" alt="{e(SITE['hero_image_alt'])}" fetchpriority="high">
+    <p class="hero-3d-hint mono" aria-hidden="true">DRAG TO ROTATE ⟲</p>
   </div>
   <img class="side-orn side-orn-l" src="/images/hero-side-l.png" alt="" aria-hidden="true">
   <img class="side-orn side-orn-r" src="/images/hero-side-r.png" alt="" aria-hidden="true">
@@ -556,6 +561,7 @@ def main():
     DIST.mkdir()
     shutil.copytree(ROOT / "src" / "assets", DIST / "assets")
     shutil.copytree(ROOT / "images", DIST / "images")
+    shutil.copytree(ROOT / "models", DIST / "models")
     shutil.copytree(ROOT / "admin", DIST / "admin")
     shutil.copy(ROOT / "converter.html", DIST / "converter.html")
     build_home()
