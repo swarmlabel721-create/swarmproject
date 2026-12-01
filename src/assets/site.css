@@ -394,7 +394,14 @@ img { max-width: 100%; display: block; }
 .pc-br { display: none; }
 @media (min-width: 901px) {
   .pc-br { display: inline; }
-  .hero-copy { zoom: var(--hero-s, 1); padding: 0 40px 0 64px; }
+  .hero-copy { zoom: var(--hero-s, 1); padding: 0 24px 0 112px; } /* 左上のHUD表示と重ならない位置 */
+  /* 人形を画面の中央寄りに：3Dの描画領域を左へずらす */
+  .hero-3d { left: -14%; right: 14%; width: auto; }
+  .hero-photo > img { transform: translateX(-14%); }
+  .hero-3d-hint { left: 36%; }
+  /* 背景の鎖・トゲも人形に合わせて内側へ */
+  .side-orn-l { left: calc(43% - 40px); }
+  .side-orn-r { right: calc(7% + clamp(8px, 2vw, 32px)); }
   .hero-title { font-size: 7.3rem; }
   .hero-photo { padding: 40px 24px 24px; }
 }
