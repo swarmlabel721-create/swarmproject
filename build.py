@@ -68,6 +68,9 @@ NAV = [
 
 HERO3D = """
 <script type="module" src="/assets/hero3d.js"></script>"""
+# 3Dが表示できる環境では、読み込み中に写真を一瞬出さない（8秒で3Dが出なければ写真に戻す）
+HERO3D_HEAD = """
+<script>(function(){var c=document.createElement('canvas');if(!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl'))))return;var d=document.documentElement;d.classList.add('wait-3d');setTimeout(function(){var h=document.querySelector('.hero-photo');if(!h||!h.classList.contains('has-3d'))d.classList.remove('wait-3d');},8000);})();</script>"""
 
 
 def page(path, title, body, active="", desc="", noindex=False):
@@ -89,7 +92,7 @@ def page(path, title, body, active="", desc="", noindex=False):
 <meta property="og:image" content="{e(SITE.get('og_image', SITE['hero_image']))}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">{HERO3D_HEAD if path == "/" else ""}
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>

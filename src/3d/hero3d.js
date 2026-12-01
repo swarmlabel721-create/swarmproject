@@ -58,7 +58,7 @@ function start() {
     resize();
     box.classList.add('has-3d');
     renderer.setAnimationLoop(tick);
-  }, undefined, () => { /* 読み込めなければ写真のまま */ });
+  }, undefined, () => { document.documentElement.classList.remove('wait-3d'); /* 読み込めなければ写真に戻す */ });
 
   function resize() {
     const w = box.clientWidth, h = box.clientHeight;
@@ -83,4 +83,6 @@ function start() {
   }
 }
 
-if (box && window.WebGLRenderingContext) start();
+if (box && window.WebGLRenderingContext) {
+  try { start(); } catch (e) { document.documentElement.classList.remove('wait-3d'); }
+}
