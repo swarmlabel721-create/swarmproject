@@ -1,6 +1,6 @@
-# TOM TED TOD 公式サイト
+# TOM TED TODD 公式サイト
 
-地球を愛するエイリアン TOM TED TOD の公式サイト（https://swarmproject1.netlify.app）。
+地球を愛するエイリアン TOM TED TODD の公式サイト（https://swarmproject1.netlify.app）。
 旧 CREATURE WORKS のデザイン（暗色背景・モノスペース・細い罫線・システムラベル）を引き継いで改修したもの。
 
 ## 構成

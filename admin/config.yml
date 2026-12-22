@@ -1,4 +1,4 @@
-# TOM TED TOD 管理画面（Decap CMS）設定
+# TOM TED TODD 管理画面（Decap CMS）設定
 # 公開ステータス: public = 表示 / sample = プレビューのみ表示 / draft = 非表示
 backend:
   name: github

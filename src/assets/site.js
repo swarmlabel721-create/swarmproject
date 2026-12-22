@@ -48,6 +48,8 @@
       if (limit) cards = cards.slice(0, limit);
       list.innerHTML = '';
       cards.forEach(function (c) { list.appendChild(c); });
+      var sec = list.closest('[data-reveal-on-logs]');
+      if (sec && cards.length) sec.hidden = false;
     });
     var count = document.querySelector('.rec-count .rec-num');
     if (count && document.querySelector('[data-live-logs]:not([data-limit])')) {
@@ -68,7 +70,7 @@
   function card(x) {
     var label = x.kind === 'OWNER' ? '持っている' : '見つけた';
     return '<figure class="sighting-card">' +
-      '<div class="sighting-img"><img src="' + esc(x.image) + '" alt="' + esc((x.name || 'ANONYMOUS') + 'さんが' + label + 'TOM TED TOD') + '" loading="lazy"><span class="tag tag-kind">' + esc(x.kind) + '</span></div>' +
+      '<div class="sighting-img"><img src="' + esc(x.image) + '" alt="' + esc((x.name || 'ANONYMOUS') + 'さんが' + label + 'TOM TED TODD') + '" loading="lazy"><span class="tag tag-kind">' + esc(x.kind) + '</span></div>' +
       '<figcaption><p class="meta"><span class="date">' + esc(x.date) + '</span>' + (x.place ? '<span class="tag">LOCATION: ' + esc(x.place) + '</span>' : '') + '</p>' +
       '<p class="mono small dim">SIGHTING #' + String(x.no || 0).padStart(3, '0') + '</p>' +
       '<p class="mono small">REPORTED BY: ' + esc(x.name || 'ANONYMOUS') + '</p>' +

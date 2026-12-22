@@ -1,12 +1,12 @@
 {
-  "name": "TOM TED TOD",
-  "hero_title": "TOM TED TOD",
+  "name": "TOM TED TODD",
+  "hero_title": "TOM TED TODD",
   "hero_en": "AN ALIEN IN LOVE WITH EARTH.",
   "hero_en_sub": "A journey shaped by the cultures he encounters.",
   "hero_ja": "地球を愛するエイリアン。\n出会う文化によって姿を変えながら、彼の旅は続いていく。",
   "hero_image": "/images/figure-cutout.png",
-  "hero_image_alt": "TOM TED TODのカスタム作品。緑の身体に、ピンクと黄色の文字や顔の模様が描かれている。",
-  "origin_lead": "TOM TED TODは、地球の文化に魅了されたエイリアン。人類の原点への敬意から原始的な装いをまとい、街や人々、音楽やアートの中を旅している。出会いは彼の姿を変え、その変化が新たな物語として残される。",
+  "hero_image_alt": "TOM TED TODDのカスタム作品。緑の身体に、ピンクと黄色の文字や顔の模様が描かれている。",
+  "origin_lead": "TOM TED TODDは、地球の文化に魅了されたエイリアン。人類の原点への敬意から原始的な装いをまとい、街や人々、音楽やアートの中を旅している。出会いは彼の姿を変え、その変化が新たな物語として残される。",
   "origin_points": [
     {
       "label": "ORIGIN",
@@ -25,11 +25,11 @@
       "text": "身体や背中に残された余白は、出会った表現者が描き込むためのキャンバス。"
     }
   ],
-  "archive_intro": "ここに並ぶのは、ひとつの完成形ではない。さまざまな表現者との出会いによって生まれた、TOM TED TODの異なる姿と、その後の活動記録。作品は完成した後も、次の場所へ旅を続ける。",
+  "archive_intro": "ここに並ぶのは、ひとつの完成形ではない。さまざまな表現者との出会いによって生まれた、TOM TED TODDの異なる姿と、その後の活動記録。作品は完成した後も、次の場所へ旅を続ける。",
   "earthlog_intro": "街での実写、訪れた場所、出会い、観察の記録。",
   "encounters_intro": "アーティストやギャラリーとの協業・展示・企画の記録。ジャンルではなく、出会いごとに残していく。",
   "signals_intro": "進行中の展示、活動の発表、映像の公開、これからのプロジェクトのお知らせ。",
-  "collab_intro": "TOM TED TODは、アーティストの表現を受け入れるキャンバスであり、作品が新しい場所へ向かうための媒体です。一度の共同制作を起点に、展示、映像、記録、さまざまな発表の可能性を広げていきます。",
+  "collab_intro": "TOM TED TODDは、アーティストの表現を受け入れるキャンバスであり、作品が新しい場所へ向かうための媒体です。一度の共同制作を起点に、展示、映像、記録、さまざまな発表の可能性を広げていきます。",
   "connect_notes": [
     "公開名義は、実名・活動名・匿名からお選びいただけます。ご希望を尊重します。",
     "公式な展示・掲載・商業利用には、作品ごとに基準と合意を設けています。参加のご相談がすべて掲載や展示につながるわけではありません。",
@@ -38,13 +38,77 @@
   ],
   "x_url": "https://x.com/tom_ted_todd",
   "x_handle": "@tom_ted_todd",
-  "og_image": "/images/figure.jpg",
-  "sightings_intro": "TOM TED TODは、今も地球のどこかを旅している。見つけた人、一緒に暮らしている人から届いた目撃記録が、彼の旅の足跡になる。",
+  "og_image": "/images/field/obs-01.jpg",
+  "sightings_intro": "TOM TED TODDは、今も地球のどこかを旅している。見つけた人、一緒に暮らしている人から届いた目撃記録が、彼の旅の足跡になる。",
   "sightings_notes": [
     "投稿はすぐには公開されません。内容を確認したうえで掲載します。すべての投稿が掲載されるわけではありません。",
     "ご自身で撮影した写真をお送りください。ほかの人の顔がはっきり写っている写真や、住所がわかる写真は避けてください。",
     "写真に含まれる位置情報（撮影場所のデータ）は自動で取り除きます。",
-    "掲載した写真は、このサイトとTOM TED TODの公式SNSで紹介することがあります。",
+    "掲載した写真は、このサイトとTOM TED TODDの公式SNSで紹介することがあります。",
     "掲載をやめたい場合は、公式Xまでご連絡ください。"
+  ],
+  "field_photos": [
+    {
+      "src": "/images/field/obs-01.jpg",
+      "caption": "星空の下で",
+      "alt": "緑のラメのTOM TED TODDと天の川"
+    },
+    {
+      "src": "/images/field/obs-07.jpg",
+      "caption": "赤い部屋で",
+      "alt": "赤い背景に立つクロームのTOM TED TODD"
+    },
+    {
+      "src": "/images/field/obs-02.jpg",
+      "caption": "真夜中の食堂",
+      "alt": "名画の夜の食堂の風景に座るTOM TED TODD"
+    },
+    {
+      "src": "/images/field/obs-04.jpg",
+      "caption": "おもちゃ屋で",
+      "alt": "おもちゃが並ぶ棚の前で手に持たれた黄色いTOM TED TODD"
+    },
+    {
+      "src": "/images/field/obs-03.jpg",
+      "caption": "ギャラリーで",
+      "alt": "ギャラリーの台の上に並ぶTOM TED TODDの作品"
+    },
+    {
+      "src": "/images/field/obs-05.jpg",
+      "caption": "夜のバーで",
+      "alt": "トゲの台座に乗ったグレーのTOM TED TODD"
+    },
+    {
+      "src": "/images/field/obs-08.jpg",
+      "caption": "描き込まれた肌",
+      "alt": "ペイントされたTOM TED TODDの頭部のアップ"
+    },
+    {
+      "src": "/images/field/obs-06.jpg",
+      "caption": "暗い展示室で",
+      "alt": "暗い展示室の台座に置かれたTOM TED TODD"
+    }
+  ],
+  "family": [
+    {
+      "src": "/images/family/black.jpg",
+      "name": "BLACK"
+    },
+    {
+      "src": "/images/family/silver.jpg",
+      "name": "SILVER"
+    },
+    {
+      "src": "/images/family/chrome-red.jpg",
+      "name": "CHROME"
+    },
+    {
+      "src": "/images/family/neon-yellow.jpg",
+      "name": "NEON YELLOW"
+    },
+    {
+      "src": "/images/family/galaxy-green.jpg",
+      "name": "GALAXY GREEN"
+    }
   ]
 }
